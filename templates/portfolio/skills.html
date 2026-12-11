@@ -1,0 +1,17 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}Skills{% endblock %}
+{% block content %}
+<div class="page-hero"><div class="wrap"><h1>Skills</h1><p>Technical and business skills from my coursework, work experience, and projects.</p></div></div>
+<section class="section"><div class="wrap project-grid">
+  {% regroup skills by category as categories %}
+  {% for group in categories %}
+  <article class="skill-card"><h2>{{ group.grouper }}</h2><ul class="skill-list">
+    {% for skill in group.list %}
+    <li><strong>{{ skill.name }}</strong>
+      {% for project in skill.projects.all %}<a href="{{ project.get_absolute_url }}">{{ project.title }}</a>{% endfor %}
+    </li>
+    {% endfor %}
+  </ul></article>
+  {% endfor %}
+</div></section>
+{% endblock %}

@@ -1,0 +1,17 @@
+<button class="chat-toggle" type="button" data-open-chat aria-controls="portfolio-chat" aria-expanded="false">Ask my AI</button>
+<section class="chat-panel" id="portfolio-chat" aria-labelledby="chat-title" hidden>
+  <header><div><h2 id="chat-title">Ask Charlie’s AI assistant</h2><p>About me and my projects</p></div><button type="button" class="chat-close" aria-label="Close assistant">×</button></header>
+  <div class="chat-log" role="log" aria-live="polite">
+    <p class="chat-reply">Ask about a project, my experience, or what I study at Baylor.</p>
+  </div>
+  <div class="chat-prompts" aria-label="Example questions">
+    <button type="button" data-question="Which projects use Python?">Python projects</button>
+    <button type="button" data-question="What did the digit classifier score?">Classifier results</button>
+  </div>
+  <form class="chat-form" method="post" action="{% url 'chat' %}">
+    {% csrf_token %}
+    <label class="visually-hidden" for="question">Your question</label>
+    <input id="question" name="question" maxlength="500" minlength="2" required placeholder="Ask a question…" autocomplete="off">
+    <button type="submit">Send</button>
+  </form>
+</section>

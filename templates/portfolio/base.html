@@ -1,0 +1,42 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Charlie Riggs, Baylor University business student. Explore applied AI, automation, machine learning, and Django projects.">
+  <meta name="theme-color" content="#101a2b">
+  <title>{% block title %}Charlie Riggs{% endblock %} | AI Portfolio</title>
+  <link rel="icon" href="{% static 'portfolio/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'portfolio/vendor/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'portfolio/site.css' %}">
+  <script src="{% static 'portfolio/site.js' %}" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav-shell">
+    <a class="brand" href="{% url 'home' %}"><span class="monogram" aria-hidden="true">CR</span> Charlie Riggs</a>
+    {% with route=request.resolver_match.url_name %}
+    <nav class="main-nav" aria-label="Main">
+      <a href="{% url 'home' %}" {% if route == 'home' %}aria-current="page"{% endif %}>Home</a>
+      <a href="{% url 'about' %}" {% if route == 'about' %}aria-current="page"{% endif %}>About</a>
+      <a href="{% url 'projects' %}" {% if route == 'projects' or route == 'project' %}aria-current="page"{% endif %}>Projects</a>
+      <a href="{% url 'skills' %}" {% if route == 'skills' %}aria-current="page"{% endif %}>Skills</a>
+      <a href="{% url 'resume' %}" {% if route == 'resume' %}aria-current="page"{% endif %}>Résumé</a>
+      <a href="{% url 'contact' %}" {% if route == 'contact' %}aria-current="page"{% endif %}>Contact</a>
+    </nav>
+    {% endwith %}
+  </div>
+</header>
+<main id="main">{% block content %}{% endblock %}</main>
+<footer class="site-footer">
+  <div class="wrap footer-layout">
+    <a class="brand" href="{% url 'home' %}"><span class="monogram" aria-hidden="true">CR</span> Charlie Riggs</a>
+    <p>Finance · Entrepreneurship · MIS</p>
+    <a href="{% url 'assistant_info' %}">About the AI assistant</a>
+  </div>
+</footer>
+{% include 'portfolio/chat.html' %}
+</body>
+</html>

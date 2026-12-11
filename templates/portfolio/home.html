@@ -1,0 +1,32 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+{% block content %}
+<section class="home-hero">
+  <div class="wrap hero-layout">
+    <div class="hero-copy">
+      <p class="eyebrow">Charlie Riggs <span></span> Baylor University</p>
+      <h1>{{ profile.headline|default:'Bridging Business, Artificial Intelligence, and Technology' }}</h1>
+      {% if profile %}<p class="lead-copy">{{ profile.introduction }}</p>{% endif %}
+      <div class="actions">
+        <a class="button button-gold" href="#selected-work">View projects <span aria-hidden="true">↗</span></a>
+        <a class="button button-outline" href="{% url 'resume' %}">View résumé</a>
+        <a class="text-link light-link" href="{% url 'contact' %}">Contact <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    {% if profile.headshot %}
+    <figure class="portrait">
+      <img src="{% static profile.headshot %}" alt="Charlie Riggs" width="840" height="1024" fetchpriority="high">
+      <figcaption><strong>Charlie Riggs</strong>{% if education %}<span>{{ education.degree }} · {{ education.graduation }}</span>{% endif %}</figcaption>
+    </figure>
+    {% endif %}
+  </div>
+</section>
+<section class="section home-projects" aria-labelledby="selected-work">
+  <div class="wrap">
+    <div class="section-head"><h2 id="selected-work">Projects</h2><a class="text-link" href="{% url 'projects' %}">Filter projects <span aria-hidden="true">→</span></a></div>
+    <div class="project-grid">
+      {% for project in projects %}{% include 'portfolio/card.html' with home_card=True %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

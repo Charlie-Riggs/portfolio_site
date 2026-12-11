@@ -1,0 +1,14 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+{% block title %}About{% endblock %}
+{% block content %}
+<div class="page-hero"><div class="wrap"><h1>About Charlie</h1><p>{{ profile.introduction }}</p></div></div>
+<div class="section"><div class="wrap detail-grid">
+  {% include 'portfolio/background.html' %}
+  <aside class="detail-aside">
+    {% if profile.headshot %}<img class="about-portrait" src="{% static profile.headshot %}" alt="Charlie Riggs" width="840" height="1024">{% endif %}
+    <h2>Interests and approach</h2>{{ profile.interests|linebreaks }}
+    <a class="text-link" href="{% url 'resume' %}">View my résumé →</a>
+  </aside>
+</div></div>
+{% endblock %}

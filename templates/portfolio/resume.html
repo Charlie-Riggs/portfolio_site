@@ -1,0 +1,19 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+{% block title %}Résumé{% endblock %}
+{% block content %}
+<div class="page-hero"><div class="wrap"><h1>Résumé</h1><p>{{ profile.name }} · Finance, Entrepreneurship, and MIS</p>
+  {% if profile.resume_asset %}<a class="button button-gold" href="{% static profile.resume_asset %}" download>Download résumé PDF ↓</a>{% endif %}
+</div></div>
+<div class="section"><div class="wrap detail-grid resume-grid">
+  {% include 'portfolio/background.html' %}
+  <aside class="detail-aside">
+    <div class="section-head"><h2>Résumé PDF</h2>{% if profile.resume_asset %}<a class="text-link" href="{% static profile.resume_asset %}">Open PDF</a>{% endif %}</div>
+    {% if profile.resume_asset %}<object class="resume-viewer" type="application/pdf" data="{% static profile.resume_asset %}" aria-label="Charlie's résumé PDF">
+      <p><a href="{% static profile.resume_asset %}">Open the résumé PDF</a></p>
+    </object>{% endif %}
+    <h2>Skills and certification</h2>
+    <ul class="tags">{% for skill in skills %}<li>{{ skill.name }}</li>{% endfor %}</ul>
+  </aside>
+</div></div>
+{% endblock %}

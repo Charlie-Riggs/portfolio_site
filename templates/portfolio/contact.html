@@ -1,0 +1,24 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+<div class="page-hero"><div class="wrap"><h1>Contact</h1><p>Get in touch about my projects or professional opportunities.</p></div></div>
+<section class="section"><div class="wrap contact-grid">
+  <aside class="contact-intro">
+    <h2>Charlie Riggs</h2><p>Baylor University · Waco, Texas</p>
+    <ul class="contact-links">
+    {% if profile.email %}<li><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></li>{% endif %}
+    {% if profile.linkedin_url %}<li><a href="{{ profile.linkedin_url }}">LinkedIn ↗</a></li>{% endif %}
+    {% if profile.github_url %}<li><a href="{{ profile.github_url }}">GitHub ↗</a></li>{% endif %}
+    </ul>
+  </aside>
+  <form method="post" class="contact-form">
+    <h2>Send a message</h2>
+    {% for message in messages %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+    {% csrf_token %}{{ form.website }}{{ form.non_field_errors }}
+    {% for field in form.visible_fields %}
+    <div class="form-field">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>
+    {% endfor %}
+    <button class="button button-dark" type="submit">Send message →</button>
+  </form>
+</div></section>
+{% endblock %}

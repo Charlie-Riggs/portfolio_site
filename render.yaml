@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: charlie-riggs-ai-portfolio
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: python -m gunicorn --config gunicorn.conf.py config.wsgi:application
+    healthCheckPath: /health/
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_TRUST_HTTPS_PROXY
+        value: "1"
+      - key: DATABASE_URL
+        sync: false

@@ -1,0 +1,10 @@
+<section class="detail-body" aria-label="Education and experience">
+  <h2>Education</h2>
+  {% for item in education %}
+  <article class="timeline"><h3>{{ item.institution }}</h3><p class="meta">{{ item.degree }} · {{ item.graduation }}</p><p>{{ item.majors }}<br>GPA {{ item.gpa }}</p><ul>{% for honor in item.honors.splitlines %}<li>{{ honor }}</li>{% endfor %}</ul></article>
+  {% endfor %}
+  <h2>Professional experience</h2>
+  {% for item in work %}{% include 'portfolio/experience.html' %}{% endfor %}
+  <h2>Leadership and activities</h2>
+  {% for item in leadership %}{% include 'portfolio/experience.html' %}{% endfor %}
+</section>

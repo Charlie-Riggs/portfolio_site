@@ -1,0 +1,12 @@
+{% load static %}
+<article class="project-card">
+  {% with cover=project.images.first %}
+  {% if cover %}<div class="card-cover"><img src="{% static cover.asset %}" alt="" loading="lazy" width="1200" height="720"></div>{% endif %}
+  {% endwith %}
+  <div class="card-content">
+    <p class="eyebrow">{{ project.category }}</p>
+    {% if home_card %}<h3 class="card-title">{% else %}<h2 class="card-title">{% endif %}<a href="{{ project.get_absolute_url }}">{{ project.title }}</a>{% if home_card %}</h3>{% else %}</h2>{% endif %}
+    <p>{{ project.summary }}</p>
+    <ul class="tags" aria-label="Technologies">{% for tool in project.tools|slice:':4' %}<li>{{ tool }}</li>{% endfor %}</ul>
+  </div>
+</article>

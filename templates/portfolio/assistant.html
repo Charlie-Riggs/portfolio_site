@@ -1,0 +1,16 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+{% block title %}AI Assistant{% endblock %}
+{% block content %}
+<div class="page-hero"><div class="wrap"><h1>Portfolio AI assistant</h1><p>Ask about Charlie’s background, skills, and projects.</p><button type="button" class="button button-gold" data-open-chat>Ask Charlie’s assistant ↗</button></div></div>
+<section class="section"><div class="wrap detail-grid">
+  <div class="detail-body">
+    <h2>How it works</h2>
+    <p>The assistant looks up relevant passages from the public project write-ups, résumé, skills, and background stored in Django. Its default mode returns a matching excerpt with a link to the source page. An optional server-side language model can summarize the retrieved excerpts.</p>
+    <p>Contact messages and private uploads are outside the assistant’s knowledge base.</p>
+    <h2>What you can ask</h2>
+    <ul><li>What is Charlie studying at Baylor?</li><li>How did AI Handyman Automation validate its estimates?</li><li>What did the handwritten digit confusion matrix show?</li></ul>
+  </div>
+  <aside class="detail-aside"><figure><img src="{% static 'portfolio/media/assistant.png' %}" alt="Portfolio assistant showing an answer about digit classification and a link to the project"><figcaption>The portfolio assistant answering a question about the digit classifier.</figcaption></figure></aside>
+</div></section>
+{% endblock %}

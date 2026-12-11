@@ -1,0 +1,5 @@
+<article class="timeline">
+  <h3>{{ item.organization }}</h3>
+  <p class="meta">{{ item.role }} · {{ item.period }}{% if item.location %} · {{ item.location }}{% endif %}</p>
+  <ul>{% for line in item.description.splitlines %}<li>{{ line }}</li>{% endfor %}</ul>
+</article>

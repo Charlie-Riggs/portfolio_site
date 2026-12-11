@@ -1,0 +1,401 @@
+{
+  "projects": [
+    {
+      "slug": "ai-handyman-automation",
+      "title": "AI Handyman Automation",
+      "category": "Automation",
+      "tools_used": "n8n\nJavaScript\nOpenAI\nGmail",
+      "summary": "An n8n workflow turns a handyman service request into an itemized estimate and three proposed appointment times.",
+      "business_problem": "Small service businesses have to collect job details, price each request, and follow up with customers. Doing each step manually can delay a response and lead to inconsistent estimates.",
+      "description": "n8n Form Trigger and Code nodes, JavaScript, OpenAI GPT-5 mini, and Gmail OAuth2.",
+      "features": "Four agents handle intake, pricing, scheduling, and email copy. Code checks required fields, recalculates prices from a service catalog, validates three distinct future weekday time slots, and assembles the customer email. The workflow offers proposed times without checking a live calendar.",
+      "contributions": "I designed the overall n8n workflow and connected the Intake, Pricing, Scheduling, and Communications agents to take a customer request through estimation, appointment proposals, and email.",
+      "challenges": "The hardest part was getting each agent to pass the right information to the next one. I broke the workflow into smaller steps and added validation checks before passing data downstream.",
+      "lessons_learned": "Breaking a complex process into smaller steps makes it easier to test. Pricing and scheduling need checks because AI can return inaccurate results. On my next automation project, I would build validation in from the start and test each step before connecting the full workflow.",
+      "business_value": "Automates repetitive intake and follow-up while keeping prices tied to defined rules. The sample price catalog and validation are documented. The README records mocked tests, and the workflow export is inactive. End-to-end email delivery is unverified.",
+      "github_url": "",
+      "video_asset": "",
+      "display_order": 1,
+      "featured": true,
+      "images": [
+        {
+          "asset": "portfolio/media/handyman.png",
+          "alt_text": "Workflow diagram derived from the n8n export",
+          "caption": "The intake and validation steps lead to estimation, appointment proposals, and customer email."
+        },
+        {
+          "asset": "portfolio/media/handyman-workflow.jpg",
+          "alt_text": "n8n canvas linking a Google Sheets trigger, four AI agents, validation steps, and Gmail.",
+          "caption": "This workflow capture starts with a Google Sheets trigger. The supplied workflow export starts with an n8n form. Both show the four-agent flow and validation steps.",
+          "display_order": 1
+        },
+        {
+          "asset": "portfolio/media/handyman-pricing-output.jpg",
+          "alt_text": "Cropped n8n pricing agent output showing the itemized sample estimate.",
+          "caption": "The pricing agent proposes a $130 estimate for a leaky faucet, including a $110 service charge and a $20 travel fee. The workflow checks the proposed pricing in a separate validation step.",
+          "display_order": 2
+        }
+      ]
+    },
+    {
+      "slug": "ai-job-search",
+      "title": "AI Job Search",
+      "category": "AI Agents",
+      "tools_used": "Python\nStreamlit\nLangChain\nOpenAI\nAdzuna\nGoogle Sheets",
+      "summary": "A Streamlit app turns a plain-language job search into up to ten Adzuna listings and can save the results to Google Sheets.",
+      "business_problem": "Job seekers have to turn broad career goals into search filters and then organize listings to compare them or follow up.",
+      "description": "Python, Streamlit, LangChain, OpenAI with GPT-4o mini as the code default, Adzuna API, and Google Sheets API through gspread.",
+      "features": "Interprets the role, field, or major and optional location or minimum salary. Prompts the user for more detail if the search is too broad. Normalizes available job data and offers an explicit export action for company, location, description, salary, requirements, listing URL, and search date.",
+      "contributions": "I worked on the Streamlit interface and connected the AI agents through LangChain. I also integrated Adzuna to search by role, location, and salary preferences and connected Google Sheets so users could save and organize listings.",
+      "challenges": "The hardest part was getting the agents to work with external APIs and return consistent results. I gave each agent specific instructions, standardized the listing fields, and added handling for missing information and API connection errors.",
+      "lessons_learned": "External data makes agents more useful, and clear instructions help keep their answers tied to that data. I also learned to manage API keys securely and would test each API connection on its own before connecting the full application.",
+      "business_value": "Brings search and recordkeeping into one workflow and gives users a consistent format for comparing opportunities. Live searches and Sheets writes were unverified during the review.",
+      "github_url": "https://github.com/Charlie-Riggs/LangchainExample1",
+      "video_asset": "",
+      "display_order": 2,
+      "featured": false,
+      "images": [
+        {
+          "asset": "portfolio/media/job-search.png",
+          "alt_text": "Diagram of the job-search and spreadsheet export flow",
+          "caption": "Job listings flow from Adzuna to Streamlit. Export to Sheets is an explicit user action."
+        },
+        {
+          "asset": "portfolio/media/job-search-app.png",
+          "alt_text": "Original Streamlit search screen with the country selector and a sample natural-language prompt",
+          "caption": "The original Streamlit interface captures the search prompt and Adzuna country before querying for listings.",
+          "display_order": 1
+        },
+        {
+          "asset": "portfolio/media/job-search-results.jpg",
+          "alt_text": "Spreadsheet excerpt showing finance internship listings, employers, locations, and salary ranges.",
+          "caption": "An excerpt of saved Adzuna results. The screenshot shows the listing and salary columns.",
+          "display_order": 2
+        }
+      ]
+    },
+    {
+      "slug": "the-reptile-recipe",
+      "title": "The Reptile Recipe",
+      "category": "Generative Media",
+      "tools_used": "Google AI Studio\nCapCut",
+      "summary": "A 30-second AI-generated movie trailer follows high school students who develop reptile-like characteristics after drinking soda contaminated by a mysterious chemical.",
+      "business_problem": "A short trailer has to convey the premise and tone of a film quickly, even when its scenes are produced as separate clips.",
+      "description": "Google AI Studio for generating scenes and CapCut for editing and transitions",
+      "features": "The story follows a contaminated soda shipment that reaches a high school. The final cut uses AI-generated scenes edited together with transitions to create a cinematic tone. The supplied MP4 is 1280 × 720 with one audio track.",
+      "contributions": "I developed the storyline, wrote prompts for the AI-generated scenes, and assembled the clips into a 30-second trailer. In CapCut, I edited the footage and added transitions to give it a cinematic feel.",
+      "challenges": "The hardest part was making scenes generated separately look consistent and flow together. I refined my prompts, regenerated scenes, and edited the clips together in CapCut.",
+      "lessons_learned": "Specific prompts help create more consistent clips, and traditional editing tools help turn those clips into a coherent trailer.",
+      "business_value": "The workflow shows how a short trailer can communicate a film concept and give viewers a sense of its tone before a larger production.",
+      "github_url": "",
+      "video_asset": "portfolio/media/the-reptile-recipe.mp4",
+      "display_order": 3,
+      "featured": false,
+      "images": [
+        {
+          "asset": "portfolio/media/trailer.jpg",
+          "alt_text": "Still from The Reptile Recipe trailer",
+          "caption": "A frame from the 30-second trailer."
+        }
+      ]
+    },
+    {
+      "slug": "handwritten-digit-classification",
+      "title": "Handwritten Digit Classification",
+      "category": "Machine Learning",
+      "tools_used": "Python\nscikit-learn\npandas\nMatplotlib\nseaborn",
+      "summary": "A scikit-learn k-nearest neighbors classifier identifies handwritten digits and achieved 97.78% accuracy on a 450-image test split.",
+      "business_problem": "Where a workflow receives handwritten numeric input, manual entry takes time and classification errors need to be measurable.",
+      "description": "Python, scikit-learn's built-in digits dataset, pandas, Matplotlib, and seaborn.",
+      "features": "Uses 1,797 grayscale 8 × 8 images. Trains on 1,347 examples and tests on 450 using a fixed split seed of 11. Displays labeled examples, compares predicted and expected labels, lists errors, and produces a 10 × 10 confusion matrix. A local run verified 440 correct predictions. Five of the ten errors were images of the digit 8.",
+      "contributions": "I worked on loading the digits dataset, splitting it into training and test sets, and training the k-nearest neighbors classifier. I compared predictions with the actual labels, calculated accuracy, and plotted the confusion matrix.",
+      "challenges": "The hardest part was understanding how the classifier uses training examples to predict labels for unseen digits. I broke the code into smaller sections and compared predicted and expected labels using the printed results and plots.",
+      "lessons_learned": "A single accuracy score can hide differences in performance across digits. The confusion matrix showed which digits the model tended to mix up and helped me see where to investigate possible improvements.",
+      "business_value": "Demonstrates how to evaluate a baseline for numeric recognition and use a confusion matrix to guide error review. The measured accuracy applies to the supplied dataset and split.",
+      "github_url": "",
+      "video_asset": "",
+      "display_order": 4,
+      "featured": true,
+      "images": [
+        {
+          "asset": "portfolio/media/digits.png",
+          "alt_text": "Confusion matrix for the ten handwritten digits",
+          "caption": "Rows show actual digits and columns show predictions. Five of the ten errors came from images of the digit 8."
+        }
+      ]
+    },
+    {
+      "slug": "waco-regional-pickleball",
+      "title": "Waco Regional Pickleball",
+      "category": "Web Applications",
+      "tools_used": "Python\nDjango\nBootstrap\nSQLite\nPostgreSQL\nStripe\nOpenAI",
+      "summary": "A Django application helps directors run leagues and tournaments and gives players and spectators access to registration, schedules, brackets, and standings.",
+      "business_problem": "Tournament organizers have to coordinate shared courts, match formats, player eligibility, payments, and scores while keeping participants informed.",
+      "description": "Python, Django, Bootstrap, SQLite for local development, Stripe Checkout and signed webhooks, and the OpenAI Responses API. PostgreSQL is documented as the production database option.",
+      "features": "Supports competition drafts and publishing, skill divisions, doubles and scramble, multiple round-robin and elimination formats, shared-court scheduling, score submission and opponent confirmation, standings, payment tracking, and permission-scoped exports. The director assistant can draft competition changes and requires approval for actions such as publication. The development notes record 35 automated tests and leave credentialed checks and production verification open.",
+      "contributions": "I designed the application around the customer's requirements and translated them into detailed prompts for Codex in VS Code. I defined requirements for player registration, league and tournament formats, court scheduling, score verification, online payments, and public standings. I also specified an assistant workflow that would let administrators review generated content, such as announcements, before publishing.",
+      "challenges": "The hardest part was accounting for how scoring, scheduling, substitutions, and forfeits vary by tournament format. I broke down the customer's rules, asked clarifying questions, and used the answers to give Codex more specific instructions for each situation.",
+      "lessons_learned": "I learned to clarify business rules before implementation, use AI to connect features in a more complex Django application, and prepare an application for deployment through GitHub and Render. On my next project, I would define requirements earlier and test each feature as it is built.",
+      "business_value": "Centralizes tournament operations, gives participants a shared view of event information, and records approvals and scoring corrections for director review.",
+      "github_url": "https://github.com/Charlie-Riggs/DjangoTwo",
+      "video_asset": "",
+      "display_order": 5,
+      "featured": true,
+      "images": [
+        {
+          "asset": "portfolio/media/pickleball.png",
+          "alt_text": "Diagram of the director, player, and spectator workflows",
+          "caption": "The director, player, and spectator workflows documented in the Django application.",
+          "display_order": 3
+        },
+        {
+          "asset": "portfolio/media/pickleball-division.jpg",
+          "alt_text": "Draft league settings with an intermediate men’s doubles division and its scheduled session.",
+          "caption": "A director can review the division, court, and registration settings before generating a draft schedule.",
+          "display_order": 2
+        },
+        {
+          "asset": "portfolio/media/pickleball-director.jpg",
+          "alt_text": "Director workspace showing managed leagues and tournaments with registration statuses.",
+          "caption": "The director workspace groups draft competitions and competitions with registration open.",
+          "display_order": 1
+        },
+        {
+          "asset": "portfolio/media/pickleball-home.jpg",
+          "alt_text": "Public Waco Regional Pickleball homepage with links to browse leagues and tournaments.",
+          "caption": "The public homepage helps players find leagues and tournaments.",
+          "display_order": 0
+        }
+      ]
+    }
+  ],
+  "profile": {
+    "name": "Charlie Riggs",
+    "headline": "Bridging Business, Artificial Intelligence, and Technology",
+    "introduction": "I study Finance, Entrepreneurship, and MIS at Baylor University. My work spans project management, small-business operations, and applied AI, from automating customer intake to designing a tournament management application.",
+    "interests": "My coursework and work experience span finance, entrepreneurship, information systems, and real estate operations. Across my projects, I focus on understanding the people who will use the system, clarifying their requirements, and checking that the tools work as intended. Outside of work, I enjoy travel, skiing, piano, golf, cooking, and fishing.",
+    "headshot": "portfolio/media/charlie-riggs.jpg",
+    "resume_asset": "portfolio/media/charlie-riggs-resume.pdf",
+    "linkedin_url": "https://www.linkedin.com/in/charlie-riggs-baylor-scholar"
+  },
+  "education": {
+    "slug": "baylor",
+    "institution": "Baylor University",
+    "degree": "Bachelor of Business Administration",
+    "majors": "Finance, Entrepreneurship, and Management Information Systems",
+    "graduation": "Expected May 2027",
+    "gpa": "3.86 / 4.00",
+    "honors": "Dean’s List (all semesters)\nBaylor Distinction Award\nHSB Ethics Case Competition Finalist"
+  },
+  "experience": [
+    {
+      "slug": "jbs",
+      "organization": "JBS Foods USA",
+      "role": "Project Management Intern",
+      "period": "Summer 2026",
+      "location": "Greeley, CO",
+      "description": "Managed 10+ private-label commercialization projects and coordinated 30+ stakeholders across internal teams and external vendors.\nCoordinated artwork, labeling, packaging, invoicing, and supplier administration.",
+      "leadership": false,
+      "display_order": 0
+    },
+    {
+      "slug": "cromwell",
+      "organization": "Cromwell Management Company",
+      "role": "Intern",
+      "period": "Spring 2026",
+      "location": "Waco, TX",
+      "description": "Supported leasing, tenant communication, and day-to-day property operations.\nGained exposure to asset management, due diligence, and project coordination.",
+      "leadership": false,
+      "display_order": 1
+    },
+    {
+      "slug": "lawn-care",
+      "organization": "Riggs Brothers Lawn Care",
+      "role": "Co-founder",
+      "period": "Summer 2019 – Summer 2025",
+      "location": "Windsor, CO",
+      "description": "Co-founded a lawn care business and scheduled and delivered services for more than 15 families.",
+      "leadership": false,
+      "display_order": 2
+    },
+    {
+      "slug": "kot",
+      "organization": "Kappa Omega Tau Service Organization",
+      "role": "Head Recruitment Chair, Social Chair, Executive Board Member",
+      "period": "Spring 2024 – Present",
+      "location": "Waco, TX",
+      "description": "Led recruitment and mentoring involving more than 150 Baylor students.\nOversaw event budgeting and coordinated social and service events for more than 250 people.",
+      "leadership": true,
+      "display_order": 3
+    },
+    {
+      "slug": "scholars",
+      "organization": "Baylor Business Scholars",
+      "role": "Member",
+      "period": "Fall 2023 – Present",
+      "location": "Waco, TX",
+      "description": "Participated in an accelerated business program supporting advanced coursework and multiple majors.",
+      "leadership": true,
+      "display_order": 4
+    }
+  ],
+  "skills": [
+    {
+      "name": "OpenAI",
+      "category": "Artificial Intelligence",
+      "projects": [
+        "ai-handyman-automation",
+        "ai-job-search",
+        "waco-regional-pickleball"
+      ]
+    },
+    {
+      "name": "LangChain",
+      "category": "Artificial Intelligence",
+      "projects": [
+        "ai-job-search"
+      ]
+    },
+    {
+      "name": "Google AI Studio",
+      "category": "Artificial Intelligence",
+      "projects": [
+        "the-reptile-recipe"
+      ]
+    },
+    {
+      "name": "Prompt design",
+      "category": "Artificial Intelligence",
+      "projects": [
+        "ai-handyman-automation",
+        "the-reptile-recipe",
+        "waco-regional-pickleball"
+      ]
+    },
+    {
+      "name": "n8n",
+      "category": "Automation",
+      "projects": [
+        "ai-handyman-automation"
+      ]
+    },
+    {
+      "name": "API integrations",
+      "category": "Automation",
+      "projects": [
+        "ai-handyman-automation",
+        "ai-job-search",
+        "waco-regional-pickleball"
+      ]
+    },
+    {
+      "name": "Workflow validation",
+      "category": "Automation",
+      "projects": [
+        "ai-handyman-automation"
+      ]
+    },
+    {
+      "name": "Python",
+      "category": "Programming",
+      "projects": [
+        "ai-job-search",
+        "handwritten-digit-classification",
+        "waco-regional-pickleball"
+      ]
+    },
+    {
+      "name": "Django",
+      "category": "Programming",
+      "projects": [
+        "waco-regional-pickleball"
+      ]
+    },
+    {
+      "name": "SQL",
+      "category": "Programming",
+      "projects": []
+    },
+    {
+      "name": "Streamlit",
+      "category": "Programming",
+      "projects": [
+        "ai-job-search"
+      ]
+    },
+    {
+      "name": "scikit-learn",
+      "category": "Machine Learning",
+      "projects": [
+        "handwritten-digit-classification"
+      ]
+    },
+    {
+      "name": "K-nearest neighbors",
+      "category": "Machine Learning",
+      "projects": [
+        "handwritten-digit-classification"
+      ]
+    },
+    {
+      "name": "Model evaluation",
+      "category": "Machine Learning",
+      "projects": [
+        "handwritten-digit-classification"
+      ]
+    },
+    {
+      "name": "Excel",
+      "category": "Data Analysis",
+      "projects": []
+    },
+    {
+      "name": "Google Sheets",
+      "category": "Data Analysis",
+      "projects": [
+        "ai-job-search"
+      ]
+    },
+    {
+      "name": "pandas",
+      "category": "Data Analysis",
+      "projects": [
+        "handwritten-digit-classification"
+      ]
+    },
+    {
+      "name": "Matplotlib and seaborn",
+      "category": "Data Analysis",
+      "projects": [
+        "handwritten-digit-classification"
+      ]
+    },
+    {
+      "name": "Project management",
+      "category": "Business Skills",
+      "projects": []
+    },
+    {
+      "name": "Stakeholder coordination",
+      "category": "Business Skills",
+      "projects": []
+    },
+    {
+      "name": "Requirements definition",
+      "category": "Business Skills",
+      "projects": [
+        "waco-regional-pickleball"
+      ]
+    },
+    {
+      "name": "Smartsheet",
+      "category": "Business Skills",
+      "projects": []
+    },
+    {
+      "name": "Microsoft Office Specialist certification",
+      "category": "Business Skills",
+      "projects": []
+    }
+  ]
+}

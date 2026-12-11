@@ -1,0 +1,83 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+{% block title %}{{ project.title }}{% endblock %}
+{% block content %}
+<header class="page-hero project-hero">
+  <div class="wrap">
+    <a class="text-link light-link back-link" href="{% url 'projects' %}">← All projects</a>
+    <p class="eyebrow">{{ project.category }}</p>
+    <h1>{{ project.title }}</h1>
+    <p>{{ project.summary }}</p>
+    {% if project.github_url or project.demo_url or project.video_asset %}
+    <div class="actions">
+      {% if project.demo_url %}<a class="button button-gold" href="{{ project.demo_url }}">Open live demo</a>{% endif %}
+      {% if project.video_asset %}<a class="button button-gold" href="#project-media">Watch trailer</a>{% endif %}
+      {% if project.github_url %}<a class="button button-outline" href="{{ project.github_url }}">GitHub repository <span aria-hidden="true">↗</span></a>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+</header>
+<div class="section project-content">
+  <div class="wrap">
+    <div class="project-overview">
+      <section class="detail-body" aria-labelledby="project-problem">
+        <h2 id="project-problem">Business problem</h2>
+        {{ project.business_problem|linebreaks }}
+      </section>
+      <section class="value-block detail-body" aria-labelledby="project-value">
+        <h2 id="project-value">Business value</h2>
+        {{ project.business_value|linebreaks }}
+      </section>
+    </div>
+
+    {% if project.video_asset or project.images.all %}
+    <section class="project-media" id="project-media" aria-labelledby="media-heading">
+      <h2 id="media-heading">{% if project.video_asset %}Watch the trailer{% else %}Project visuals{% endif %}</h2>
+      {% if project.video_asset %}
+        {% with poster=project.images.first %}
+        <video controls playsinline preload="metadata" width="1280" height="720" {% if poster %}poster="{% static poster.asset %}"{% endif %} aria-label="{{ project.title }} trailer">
+          <source src="{% static project.video_asset %}" type="video/mp4">
+          <a href="{% static project.video_asset %}">Open the trailer MP4</a>
+        </video>
+        {% endwith %}
+        <a class="text-link media-download" href="{% static project.video_asset %}">Open trailer MP4</a>
+      {% endif %}
+      {% for image in project.images.all %}
+        {% if not project.video_asset or not forloop.first %}
+        <figure class="project-figure">
+          <picture>
+            {% if image.asset == 'portfolio/media/digits.png' %}
+              <source media="(max-width: 630px)" srcset="{% static 'portfolio/media/digits-matrix.png' %}">
+            {% endif %}
+            <img src="{% static image.asset %}" alt="{{ image.alt_text }}" loading="lazy" decoding="async">
+          </picture>
+          <figcaption>
+            <span>{{ image.caption }}</span>
+            {% if image.asset == 'portfolio/media/digits.png' %}
+              <a href="{% static 'portfolio/media/digits-matrix.png' %}" class="text-link">Open matrix only</a>
+            {% else %}
+              <a href="{% static image.asset %}" class="text-link" aria-label="View full size: {{ image.alt_text }}">View full size</a>
+            {% endif %}
+          </figcaption>
+        </figure>
+        {% endif %}
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    <div class="detail-grid project-details">
+      <div class="detail-body">
+        <h2>Key features</h2>{{ project.features|linebreaks }}
+        <h2>My role and contribution</h2>{{ project.contributions|linebreaks }}
+        <h2>Biggest challenge</h2>{{ project.challenges|linebreaks }}
+        <h2>What I learned</h2>{{ project.lessons_learned|linebreaks }}
+      </div>
+      <aside class="detail-aside tools-block" aria-label="Project tools">
+        <h2>Tools used</h2>
+        <ul class="tags">{% for tool in project.tools %}<li>{{ tool }}</li>{% endfor %}</ul>
+        {% if project.description %}<p>{{ project.description }}</p>{% endif %}
+      </aside>
+    </div>
+  </div>
+</div>
+{% endblock %}
