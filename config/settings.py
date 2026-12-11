@@ -7,7 +7,9 @@ from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
-DEBUG = os.getenv("DJANGO_DEBUG", "1") == "1"
+render_host = os.getenv("RENDER_EXTERNAL_HOSTNAME")
+on_render = os.getenv("RENDER", "").lower() == "true" or bool(render_host)
+DEBUG = os.getenv("DJANGO_DEBUG", "0" if on_render else "1") == "1"
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY") or (
     "django-insecure-local-portfolio-only" if DEBUG else ""
 )
@@ -19,7 +21,6 @@ ALLOWED_HOSTS = [
     ).split(",") if host.strip()
 ]
 CSRF_TRUSTED_ORIGINS = os.getenv("DJANGO_CSRF_TRUSTED_ORIGINS", "").replace(",", " ").split()
-render_host = os.getenv("RENDER_EXTERNAL_HOSTNAME")
 if render_host:
     if render_host not in ALLOWED_HOSTS:
         ALLOWED_HOSTS.append(render_host)
@@ -77,10 +78,12 @@ if database_url:
         "CONN_MAX_AGE": 60,
         "CONN_HEALTH_CHECKS": True,
     }}
-elif DEBUG:
+elif DEBUG and not on_render:
     DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}}
 else:
-    raise ImproperlyConfigured("Set DATABASE_URL for production.")
+    raise ImproperlyConfigured(
+        "Set DATABASE_URL to a PostgreSQL connection string on Render or in production."
+    )
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": f"django.contrib.auth.password_validation.{validator}"}
     for validator in (

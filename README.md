@@ -46,7 +46,7 @@ For a manual deployment, choose **New → Web Service** in Render and connect th
 | Field | Value |
 | --- | --- |
 | Build command | `bash build.sh` |
-| Start command | `python -m gunicorn --config gunicorn.conf.py config.wsgi:application` |
+| Start command | `bash start.sh` |
 | Health check path | `/health/` |
 | Python version | `.python-version` selects Python 3.13 |
 
@@ -78,11 +78,11 @@ The app adds Render's `RENDER_EXTERNAL_HOSTNAME` to allowed hosts and adds its H
 
 ### 6. Deploy the application
 
-Review the selected plan, environment, and commands, then create the web service or apply the Blueprint. Wait for the first deployment to finish. The deploy logs should show successful dependency installation, Django checks, static collection, migrations, and the message `Portfolio content seeded.` Copy the Render HTTPS URL displayed by the dashboard. [Render health checks](https://render.com/docs/health-checks)
+Review the selected plan, environment, and commands, then create the web service or apply the Blueprint. Wait for the first deployment to finish. Build logs should show successful dependency installation, Django checks, and static collection. Startup logs should show migrations and `Portfolio content seeded.` before Gunicorn starts. Copy the Render HTTPS URL displayed by the dashboard. [Render health checks](https://render.com/docs/health-checks)
 
 ### 7. Populate and preserve the portfolio content
 
-`build.sh` runs migrations and `seed_portfolio` on every deployment. The command adds missing seed records and leaves existing content and admin edits in place. The site includes five project records and the required sixth showcase component, the working portfolio chatbot. The chatbot uses approved portfolio records and is available throughout the site.
+`start.sh` runs migrations and `seed_portfolio` against the same `DATABASE_URL` that Gunicorn uses, before serving requests. This works on Render Free without a pre-deploy command or shell. For an existing dashboard-managed service, update its **Start Command** to `bash start.sh` before redeploying. Render requires PostgreSQL and fails with a configuration error if `DATABASE_URL` is missing, even if debug is enabled. The command adds missing seed records and leaves existing content and admin edits in place. The site includes five project records and the required sixth showcase component, the working portfolio chatbot. The chatbot uses approved portfolio records and is available throughout the site.
 
 Approved screenshots, headshot, the public résumé PDF, and the portfolio playback copy of the MP4 are versioned under `static/portfolio/media/` (about 11 MB total). WhiteNoise serves them from the files rebuilt by `collectstatic`. No persistent disk or runtime media uploads are needed. To change a public asset, commit a public-ready file and redeploy, then update the project image in Admin or the seed source for fresh databases. Keep raw assets and original project source in the private workspace.
 
